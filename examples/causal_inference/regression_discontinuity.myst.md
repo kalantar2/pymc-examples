@@ -43,6 +43,10 @@ Note that regression discontinuity designs fall into two categories. This notebo
 - **Sharp:** Here, the assignment to control or treatment groups is purely dictated by the threshold. There is no uncertainty in which units are in which group.
 - **Fuzzy:** In some situations there may not be a sharp boundary between control and treatment based upon the threshold. This could happen for example if experimenters are not strict in assigning units to groups based on the threshold. Alternatively, there could be non-compliance on the side of the actual units being studied. For example, patients may not always be fully compliant in taking medication, so some unknown proportion of patients assigned to the test group may actually be in the control group because of non compliance.
 
+:::{note}
+**Counterfactual framing:** The counterfactual here follows the **Rubin potential outcomes framework** {cite:p}`rubin1974estimating` — units just above the threshold approximate the counterfactual for units just below it (and vice versa), because near-threshold quasi-random assignment makes the two groups exchangeable on confounders. This is a group-level quantity. For Pearl's L3 individual-level counterfactuals, which require abduction of unit-specific noise terms, see {ref}`interventional_what_if_do_operator` {cite:p}`pearl2000causality`.
+:::
+
 ```{code-cell} ipython3
 import arviz as az
 import matplotlib.pyplot as plt

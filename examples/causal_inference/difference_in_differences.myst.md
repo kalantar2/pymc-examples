@@ -49,6 +49,10 @@ Otherwise there are likely better suited approaches you could use.
 
 Note that our desire to estimate the causal impact of a treatment involves [counterfactual thinking](https://en.wikipedia.org/wiki/Counterfactual_thinking). This is because we are asking "What would the post-treatment outcome of the treatment group be _if_ treatment had not been administered?" but we can never observe this.
 
+:::{note}
+**Counterfactual framing:** The counterfactual here follows the **Rubin potential outcomes framework** {cite:p}`rubin1974estimating` — the control group's post-treatment trajectory serves as a proxy for what *would have happened* to the treatment group absent the intervention, under the parallel trends assumption. This is a group-level quantity. For Pearl's L3 individual-level counterfactuals, which require abduction of unit-specific noise terms, see {ref}`interventional_what_if_do_operator` {cite:p}`pearl2000causality`.
+:::
+
 +++
 
 ### Example

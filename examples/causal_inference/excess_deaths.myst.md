@@ -42,7 +42,7 @@ How do we go about this, practically? We will follow this strategy:
 2. Split into `pre` and `post` covid datasets. This is an important step. We want to come up with a model based upon what we know _before_ COVID-19 so that we can construct our counterfactual predictions based on data before COVID-19 had any impact.
 3. Estimate model parameters based on the `pre` dataset. 
 4. [Retrodict](https://en.wikipedia.org/wiki/Retrodiction) the number of deaths expected by the model in the pre COVID-19 period. This is not a counterfactual, but acts to tell us how capable the model is at accounting for the already observed data.
-5. Counterfactual inference - we use our model to construct a counterfactual forecast. What would we expect to see in the future if there was no COVID-19? This can be achieved by using the famous do-operator Practically, we do this with posterior prediction on out-of-sample data. 
+5. Counterfactual inference - we use our model to construct a counterfactual forecast. What would we expect to see in the future if there was no COVID-19? Practically, we do this with posterior prediction on out-of-sample data. 
 6. Calculate the excess deaths by comparing the reported deaths with our counterfactual (expected number of deaths).
 
 +++
@@ -61,6 +61,10 @@ Readers should be aware that there are of course limits to the causal claims we 
 Similarly, there are [many other things that changed in the UK since January 2020](https://en.wikipedia.org/wiki/2020_in_the_United_Kingdom#Events) (the well documented time of the first COVID-19 cases) in England and Wales. So if we wanted to be rock solid then we should account for other feasibly relevant factors.
 
 Finally, we are _not_ claiming that $x$ people died directly from the COVID-19 virus. The beauty of the concept of excess deaths is that it captures deaths from all causes that are in excess of what we would expect. As such, it covers not only those who died directly from the COVID-19 virus, but also from all downstream effects of the virus and availability of care, for example.
+
+:::{note}
+**Counterfactual framing:** The expected-deaths forecast in this notebook follows the **Rubin potential outcomes framework** {cite:p}`rubin1974estimating` — it represents the group-level outcome that *would have been observed* absent COVID-19, estimated by extrapolating the pre-pandemic model. This is a population-level quantity, not a claim about any specific individual. For Pearl's L3 individual-level counterfactuals, which require abduction of unit-specific noise terms, see {ref}`interventional_what_if_do_operator` {cite:p}`pearl2000causality`.
+:::
 
 ```{code-cell} ipython3
 import calendar

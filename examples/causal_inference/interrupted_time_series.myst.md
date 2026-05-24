@@ -29,6 +29,10 @@ However, if the website change was rolled out to _all_ users of the website then
 
 Interested readers are directed to the excellent textbook [The Effect](https://theeffectbook.net/) {cite:p}`huntington2021effect`. Chapter 17 covers 'event studies' which the author prefers to the interrupted time series terminology.
 
+:::{note}
+**Counterfactual framing:** The "counterfactual" predictions in this notebook follow the **Rubin potential outcomes framework** {cite:p}`rubin1974estimating` — they represent the group-level outcome that *would have been observed* absent the intervention, estimated by extrapolating the pre-intervention trend. This is a population-level quantity, not a claim about any specific individual. For Pearl's L3 individual-level counterfactuals, which require abduction of unit-specific noise terms, see {ref}`interventional_what_if_do_operator` {cite:p}`pearl2000causality`.
+:::
+
 +++
 
 ## Causal DAG
